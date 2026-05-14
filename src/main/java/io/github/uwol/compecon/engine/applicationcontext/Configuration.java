@@ -552,6 +552,11 @@ public class Configuration {
 
 	public Configuration(final String configFilename) throws IOException {
 		System.out.println("loading configuration file " + configFilename);
-		configFile.load(Configuration.class.getClassLoader().getResourceAsStream(configFilename));
+		java.io.InputStream is = Configuration.class.getClassLoader().getResourceAsStream(configFilename);
+		if (is == null) {
+			throw new IOException("Configuration file not found: " + configFilename);
+		}
+		configFile.load(is);
+		System.out.println("configuration file " + configFilename + " loaded successfully");
 	}
 }
